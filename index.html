@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Metas · Giovani</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0D1117;font-family:'Inter','Segoe UI',sans-serif;color:#E6EDF3}#__next-build-watcher,body>div[style*="fixed"]{display:none!important}</style>
+<script>const _w=console.warn;console.warn=function(){if(arguments[0]&&typeof arguments[0]==='string'&&arguments[0].includes('Babel'))return;_w.apply(console,arguments)}</script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React;
+const C={bg:"#0D1117",surface:"#161B22",card:"#1C2128",border:"#30363D",accent:"#3B82F6",green:"#10B981",warn:"#F59E0B",danger:"#EF4444",text:"#E6EDF3",muted:"#8B949E",orange:"#F97316",pink:"#EC4899"};
+const PHASES=[
+{id:"excel_int",name:"Excel Intermedio",icon:"📘",color:C.accent,start:"2026-08-06",end:"2026-10-01",weeks:8,vPerWeek:4,
+ sessions:[{day:"Jue",time:"19:00–21:30",vpd:2},{day:"Sáb",time:"21:00–23:00",vpd:2}],
+ desc:"31 videos · El Tío Tech",
+ modules:[
+  {name:"M1: Funciones lógicas",videos:["Intro — Tipos de Funciones","SI con varias condiciones","SI (Y-O)","SI.CONJUNTO","SI.ERROR"]},
+  {name:"M2: Búsqueda y referencia",videos:["BUSCARV","BUSCARV con listas","BUSCARV 2+ criterios","SI + BUSCARV","BUSCARH","INDICE y COINCIDIR","BUSCARX"]},
+  {name:"M3: Combinación funciones",videos:["SUMAR.SI.CONJUNTO","CONTAR.SI.CONJUNTO","Funciones FECHA","Solver","Controles formulario"]},
+  {name:"M4: Inventarios",videos:["Inventario P1","Inventario P2","Inventario P3"]},
+  {name:"M5: Dashboards",videos:["Creación Dashboards","Gráficos Excel"]},
+  {name:"M6: Filtros Avanzados",videos:["Filtros Avanzados","Formato condicional","Filtros básicos"]},
+  {name:"M7: Funciones BD",videos:["Funciones BD intro","BDSUMA","BDCONTAR","BDPROMEDIO","BDMIN","BDMAX"]},
+]},
+{id:"excel_adv",name:"Excel Avanzado",icon:"📙",color:C.orange,start:"2026-10-01",end:"2026-11-19",weeks:7,vPerWeek:4,
+ sessions:[{day:"Jue",time:"19:00–21:30",vpd:2},{day:"Sáb",time:"21:00–23:00",vpd:2}],
+ desc:"27 videos · El Tío Tech",
+ modules:[
+  {name:"M1: Macros",videos:["¿Qué son Macros?","Primera macro","Eliminar modificar insertar","Filtros con Macros","Gráficos con Macros","Formularios VBA","Atajo Macros"]},
+  {name:"M2: Power Pivot",videos:["Intro PowerPivot","Interfaz menús","Tablas relacionadas","Importar Access","Importar CSV","Gráficos Dinámicos PP","Segmentación PP","Ordenar filtrar PP","Max min autosuma PP","SI (Y-O) en PP","KPI con PP"]},
+  {name:"M3: Power Query",videos:["¿Qué es PQ?","Importar TXT CSV XML","Importar desde web","Dividir reemplazar formato","Combinar anexar datos","Agrupar transponer invertir","Extraer fecha hora","Columna condicional","Vista previa datos"]},
+]},
+{id:"pbi_bas",name:"Power BI Básico",icon:"📊",color:C.warn,start:"2026-11-19",end:"2027-03-04",weeks:15,vPerWeek:4,
+ sessions:[{day:"Jue",time:"19:00–21:30",vpd:2},{day:"Sáb",time:"21:00–23:00",vpd:2}],
+ desc:"60 videos · El Tío Tech",
+ modules:[
+  {name:"M1: Intro PBI",videos:["¿Qué es PBI?","Instalar PBI","Desktop vs Services","Desktop vs Excel","Proceso desarrollo","Interfaz PBI","Formato Página"]},
+  {name:"M2: Reporte 01",videos:["Importar Excel","Transformar PQ","Modelado Datos","Gráficos barras circular","Tarjetas Slicer","Formato reporte","Vista datos vs PQ","Opciones Página"]},
+  {name:"M3: Reporte 02",videos:["Conexión relación tablas","Tabla Matriz","Columna Condicional rango","TreeMap","Mapa","Segmentación datos","Más tablas modelo","Columna SI","Formato Cond Mapa","Formato Cond Matriz","Dispersión","Vista tabla enfoque","Niveles jerarquía","Grupos Jerarquía","Paneles filtros"]},
+  {name:"M4: DAX Principiantes",videos:["Medida Explícita vs Implícita","SUM SUMX","CALCULATE","IF","COUNTROWS","AVERAGE AVERAGEX","MAX MIN","CONCATENATE"]},
+  {name:"M5: Reporte 04",videos:["Dashboard Fotografías","DistinctCount SUM","DIVIDE CALCULATE ALL","Sesión PBI Service","Foto por vendedor","Columnas avanzada","Fondo PBI","CONCATENATEX TOPN"]},
+  {name:"M6: Reporte 05",videos:["Conexión origen","DAX COUNT","DAX AVERAGE","DAX YEARFRAC","DAX IF P1","DAX IF P2","Plantilla Dashboard","Botones navegación","Marcadores","Publicar compartir","Preguntas Respuestas","Vínculos","Mapa Coroplético","Filtros Top N"]},
+]},
+{id:"pbi_int",name:"Power BI Intermedio",icon:"📉",color:C.pink,start:"2027-03-04",end:"2027-04-15",weeks:6,vPerWeek:4,
+ sessions:[{day:"Jue",time:"19:00–21:30",vpd:2},{day:"Sáb",time:"21:00–23:00",vpd:2}],
+ desc:"23 videos · El Tío Tech",
+ modules:[
+  {name:"M7: Power Query PBI",videos:["Edición Columnas","Columnas Condicionales","Config regional","Combinar Consultas","Anexar Consultas","Agrupar datos","Cargar modelo","Anular Dinamización"]},
+  {name:"M8: Buenas Prácticas",videos:["BP tablas Excel","BP Modelado","BP DAX"]},
+  {name:"M9: DAX II",videos:["Funciones Fechas","Lógicas condicionales","Funciones Texto","RELATED","Matemáticas Estadísticas","CALCULATE avanzada","ALL FILTER","RANKX","SWITCH"]},
+  {name:"M10: Tabla Calendario",videos:["Creación Calendario","Calendario DAX","Calendario M"]},
+]},
+{id:"sql",name:"SQL Básico",icon:"🗄️",color:C.green,start:"2027-04-15",end:"2027-06-03",weeks:7,vPerWeek:3,
+ sessions:[{day:"Jue",time:"19:00–21:30",vpd:2},{day:"Sáb",time:"21:00–23:00",vpd:1}],
+ desc:"19 temas · YouTube + SQLiteOnline",
+ modules:[
+  {name:"Bloque 1: SELECT",videos:["SQL desde cero","SQLite online","SELECT FROM WHERE","ORDER BY LIMIT","BETWEEN IN LIKE","IS NULL","Práctica SELECT"]},
+  {name:"Bloque 2: JOINs",videos:["JOIN visual","INNER JOIN","LEFT JOIN","Ejercicios JOIN","Práctica JOINs"]},
+  {name:"Bloque 3: Agregaciones",videos:["GROUP BY","COUNT SUM AVG","HAVING","Práctica GROUP BY"]},
+  {name:"Bloque 4: Proyecto",videos:["Subqueries","Proyecto BD cobranza"]},
+]},
+{id:"yb",name:"Yellow Belt LSS",icon:"🟡",color:"#EAB308",start:"2026-11-08",end:"2027-01-07",weeks:8,vPerWeek:2,parallel:true,
+ sessions:[{day:"Curso",time:"Según calendario",vpd:1}],
+ desc:"Curso formal · Nov–Ene",
+ modules:[
+  {name:"Lean Six Sigma",videos:["Qué es LSS","7 desperdicios MUDA","Value Stream Mapping"]},
+  {name:"DMAIC",videos:["Definir","Medir","Analizar Ishikawa","Mejorar Kaizen","Controlar"]},
+  {name:"Herramientas",videos:["5S práctica","Control estadístico","Examen certificación"]},
+]},
+];
+
+function tvid(p){return p.modules.reduce((a,m)=>a+m.videos.length,0)}
+function pct(a,b){return b===0?0:Math.min(100,Math.round((a/b)*100))}
+function fmt(d){if(!d)return"";return new Date(d+"T12:00:00").toLocaleDateString("es-MX",{day:"2-digit",month:"short"})}
+function fmtFull(d){if(!d)return"";return d.toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"})}
+const DOW={Dom:0,Lun:1,Mar:2,Mié:3,Jue:4,Vie:5,Sáb:6};
+
+function projectedEnd(phase,doneV){
+  const tv=tvid(phase),rem=tv-doneV;
+  if(rem<=0)return null;
+  const now=new Date(),start=new Date(phase.start+"T00:00:00");
+  if(now<start)return new Date(phase.end+"T00:00:00");
+  const elapsed=Math.max(1,(now-start)/(7*86400000));
+  const actualVpw=doneV/elapsed;
+  if(actualVpw<0.5)return new Date(now.getTime()+(rem/phase.vPerWeek)*7*86400000);
+  return new Date(now.getTime()+(rem/actualVpw)*7*86400000);
+}
+function getTodayInfo(phase,doneV){
+  const now=new Date();now.setHours(0,0,0,0);
+  const start=new Date(phase.start+"T00:00:00"),tv=tvid(phase);
+  if(now<start)return{status:"pending"};
+  if(doneV>=tv)return{status:"complete"};
+  const sess=phase.sessions.find(s=>DOW[s.day]===new Date().getDay());
+  const days=Math.max(1,Math.floor((now-start)/86400000));
+  const spw=phase.sessions.filter(s=>DOW[s.day]!=null).length;
+  const sd=Math.floor(days/7)*spw;
+  const exp=Math.min(tv,Math.round((sd/(phase.weeks*spw))*tv));
+  const delta=doneV-exp;
+  return{status:delta>2?"ahead":delta<-2?"late":"ontrack",sess,delta,expectedNow:exp,todayTarget:sess?sess.vpd:0};
+}
+function calcStreak(log){
+  if(!log.length)return 0;
+  const days=new Set(log.map(e=>e.date));let s=0;const n=new Date();
+  for(let i=0;i<60;i++){const d=new Date(n);d.setDate(d.getDate()-i);
+    const k=d.toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"2-digit"});
+    if(days.has(k))s++;else if(i>0)break}return s;
+}
+
+// Storage helpers (localStorage)
+function loadData(key){try{const v=localStorage.getItem(key);return v?JSON.parse(v):null}catch(e){return null}}
+function saveData(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+
+function Bar({value,color,h=7}){
+  return <div style={{background:C.border,borderRadius:99,height:h,overflow:"hidden"}}>
+    <div style={{width:`${value}%`,height:"100%",background:color,borderRadius:99,transition:"width .5s"}}/></div>;
+}
+function Pill({children,color}){
+  return <span style={{background:color+"22",color,border:`1px solid ${color}44`,borderRadius:6,
+    padding:"2px 9px",fontSize:11,fontWeight:700,whiteSpace:"nowrap"}}>{children}</span>;
+}
+function Module({mod,mi,checks,color,onToggle}){
+  const[open,setOpen]=useState(false);
+  const done=mod.videos.filter((_,vi)=>checks[mi]?.[vi]).length;
+  const total=mod.videos.length;const mp=pct(done,total);
+  return(<div style={{border:`1px solid ${mp===100?color+"55":C.border}`,borderRadius:10,overflow:"hidden",background:mp===100?color+"08":C.surface}}>
+    <div onClick={()=>setOpen(o=>!o)} style={{display:"flex",alignItems:"center",gap:10,padding:"11px 14px",cursor:"pointer"}}>
+      <div style={{width:18,height:18,borderRadius:5,flexShrink:0,background:mp===100?color:"transparent",border:`2px solid ${mp===100?color:C.border}`,display:"flex",alignItems:"center",justifyContent:"center"}}>{mp===100&&<span style={{color:"#fff",fontSize:10,fontWeight:900}}>✓</span>}</div>
+      <div style={{flex:1,minWidth:0}}><div style={{color:mp===100?C.muted:C.text,fontSize:12,fontWeight:600,textDecoration:mp===100?"line-through":"none",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{mod.name}</div></div>
+      <Pill color={mp===100?C.green:color}>{done}/{total}</Pill>
+      <span style={{color:C.muted,fontSize:11}}>{open?"▲":"▼"}</span>
+    </div>
+    {open&&<div style={{borderTop:`1px solid ${C.border}`,padding:"8px 14px 12px"}}>
+      {mod.videos.map((v,vi)=>{const isDone=checks[mi]?.[vi]||false;
+        return(<div key={vi} onClick={()=>onToggle(mi,vi)} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 0",cursor:"pointer",borderBottom:`1px solid ${C.border}18`}}>
+          <div style={{width:17,height:17,borderRadius:4,flexShrink:0,border:`2px solid ${isDone?color:C.border}`,background:isDone?color:"transparent",display:"flex",alignItems:"center",justifyContent:"center"}}>{isDone&&<span style={{color:"#fff",fontSize:9,fontWeight:900}}>✓</span>}</div>
+          <span style={{color:isDone?C.muted:C.text,fontSize:12,textDecoration:isDone?"line-through":"none",flex:1}}>{v}</span>
+          <span style={{color:isDone?C.danger:C.muted,fontSize:10,flexShrink:0}}>{isDone?"✕":"+25m"}</span>
+        </div>)})}
+    </div>}
+  </div>);
+}
+function PhaseCard({phase,pData,onToggle}){
+  const[show,setShow]=useState(false);const tv=tvid(phase);
+  const dv=Object.values(pData.checks||{}).reduce((a,m)=>a+Object.values(m).filter(Boolean).length,0);
+  const pr=pct(dv,tv);const info=getTodayInfo(phase,dv);
+  const pe=projectedEnd(phase,dv);const planned=new Date(phase.end+"T00:00:00");
+  const sc=info.status==="complete"?C.green:info.status==="ahead"?C.green:info.status==="late"?C.danger:info.status==="pending"?C.muted:C.accent;
+  return(<div style={{background:C.card,border:`1px solid ${info.status==="late"?C.danger:C.border}`,borderRadius:14,padding:20,display:"flex",flexDirection:"column",gap:12}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+      <div style={{flex:1}}>
+        <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",marginBottom:4}}>
+          <span style={{fontSize:20}}>{phase.icon}</span>
+          <span style={{color:C.text,fontWeight:700,fontSize:15}}>{phase.name}</span>
+          {info.status==="complete"&&<Pill color={C.green}>✓ LISTO</Pill>}
+          {info.status==="ahead"&&<Pill color={C.green}>🚀 ADELANTADO</Pill>}
+          {info.status==="late"&&<Pill color={C.danger}>⚠ ATRASO</Pill>}
+          {info.status==="ontrack"&&<Pill color={C.accent}>AL DÍA</Pill>}
+          {info.status==="pending"&&<Pill color={C.muted}>Inicia {fmt(phase.start)}</Pill>}
+        </div>
+        <div style={{color:C.muted,fontSize:12}}>{phase.desc}</div>
+        <div style={{color:C.muted,fontSize:11,marginTop:2}}>{fmt(phase.start)} → {fmt(phase.end)} · {phase.vPerWeek} vid/sem</div>
+      </div>
+      <div style={{textAlign:"right",flexShrink:0,marginLeft:12}}>
+        <div style={{color:pr===100?C.green:phase.color,fontWeight:800,fontSize:26}}>{pr}%</div>
+        <div style={{color:C.muted,fontSize:11}}>{dv}/{tv}</div>
+      </div>
+    </div>
+    <Bar value={pr} color={pr===100?C.green:phase.color} h={8}/>
+    {info.status!=="pending"&&info.status!=="complete"&&pe&&(
+      <div style={{background:pe>planned?C.danger+"12":C.green+"12",border:`1px solid ${pe>planned?C.danger+"44":C.green+"44"}`,borderRadius:8,padding:"10px 14px"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div>
+            <div style={{color:C.muted,fontSize:11}}>📆 Fecha proyectada (ritmo real)</div>
+            <div style={{color:pe>planned?C.danger:C.green,fontWeight:700,fontSize:14,marginTop:2}}>{fmtFull(pe)}</div>
+          </div>
+          <div style={{textAlign:"right"}}>
+            <div style={{color:C.muted,fontSize:10}}>Meta</div>
+            <div style={{color:C.muted,fontSize:12}}>{fmt(phase.end)}</div>
+          </div>
+        </div>
+        <div style={{color:C.muted,fontSize:10,marginTop:4}}>
+          {pe>planned?`⚠ ~${Math.ceil((pe-planned)/86400000)} días después`:`✓ ~${Math.ceil((planned-pe)/86400000)} días antes`}
+        </div>
+      </div>
+    )}
+    {info.status==="complete"&&<div style={{background:C.green+"12",border:`1px solid ${C.green}44`,borderRadius:8,padding:"10px 14px",textAlign:"center"}}><span style={{color:C.green,fontWeight:700,fontSize:13}}>🎉 Fase completada</span></div>}
+    {info.sess&&info.status!=="complete"&&(
+      <div style={{background:sc+"15",border:`2px solid ${sc}55`,borderRadius:10,padding:"12px 16px"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div>
+            <div style={{color:sc,fontWeight:800,fontSize:12}}>📅 HOY — {["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"][new Date().getDay()]} {info.sess.time}</div>
+            <div style={{color:C.text,fontWeight:700,fontSize:16,marginTop:2}}>Ver {info.todayTarget} video{info.todayTarget!==1?"s":""}</div>
+          </div>
+          <div style={{background:C.surface,borderRadius:10,padding:"10px 18px",textAlign:"center"}}>
+            <div style={{color:sc,fontWeight:900,fontSize:28}}>{info.todayTarget}</div>
+            <div style={{color:C.muted,fontSize:10}}>hoy</div>
+          </div>
+        </div>
+      </div>
+    )}
+    <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"10px 14px"}}>
+      <div style={{color:C.muted,fontSize:10,fontWeight:700,textTransform:"uppercase",marginBottom:8}}>Sesiones semanales</div>
+      <div style={{display:"grid",gridTemplateColumns:`repeat(${phase.sessions.length},1fr)`,gap:6}}>
+        {phase.sessions.map((s,i)=>{const it=info.status!=="pending"&&DOW[s.day]===new Date().getDay();
+          return(<div key={i} style={{background:it?phase.color+"22":C.card,borderRadius:8,padding:"9px 6px",textAlign:"center",border:`1px solid ${it?phase.color+"66":C.border}`}}>
+            <div style={{color:it?phase.color:C.text,fontWeight:800,fontSize:18}}>{s.vpd}</div>
+            <div style={{color:it?phase.color:C.text,fontSize:12,fontWeight:600,marginTop:2}}>{s.day}</div>
+            <div style={{color:C.muted,fontSize:9,marginTop:1}}>{s.time}</div>
+          </div>)})}
+      </div>
+    </div>
+    <button onClick={()=>setShow(v=>!v)} style={{background:"transparent",border:`1px solid ${C.border}`,borderRadius:8,padding:"9px 14px",color:C.muted,fontSize:12,cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+      <span>{phase.modules.length} módulos · {tv} videos</span><span>{show?"▲":"▼"}</span>
+    </button>
+    {show&&<div style={{display:"flex",flexDirection:"column",gap:8}}>
+      {phase.modules.map((mod,mi)=><Module key={mi} mod={mod} mi={mi} color={phase.color} checks={pData.checks||{}} onToggle={(mi2,vi)=>onToggle(phase.id,mi2,vi)}/>)}
+    </div>}
+  </div>);
+}
+
+function init(){return Object.fromEntries(PHASES.map(p=>[p.id,{checks:{}}]))}
+
+function App(){
+  const[data,setData]=useState(()=>loadData("gm_data")||init());
+  const[log,setLog]=useState(()=>loadData("gm_log")||[]);
+  const[tab,setTab]=useState("metas");
+
+  useEffect(()=>{saveData("gm_data",data)},[data]);
+  useEffect(()=>{saveData("gm_log",log)},[log]);
+
+  function toggle(phaseId,mi,vi){
+    const phase=PHASES.find(p=>p.id===phaseId);
+    const video=phase.modules[mi].videos[vi];
+    setData(prev=>{
+      const pd=prev[phaseId]||{checks:{}};const mc={...(pd.checks||{})};const mv={...(mc[mi]||{})};
+      const was=mv[vi]||false;mv[vi]=!was;mc[mi]=mv;
+      if(!was){setLog(l=>[...l,{icon:phase.icon,phase:phase.name,color:phase.color,video,date:new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"2-digit"})}])}
+      else{setLog(l=>{const idx=[...l].map(e=>e.video).lastIndexOf(video);return idx===-1?l:l.filter((_,i)=>i!==idx)})}
+      return{...prev,[phaseId]:{...pd,checks:mc}};
+    });
+  }
+
+  const totalV=PHASES.reduce((a,p)=>a+tvid(p),0);
+  const doneV=Object.entries(data).reduce((a,[,pd])=>a+Object.values(pd.checks||{}).reduce((b,m)=>b+Object.values(m).filter(Boolean).length,0),0);
+  const overall=pct(doneV,totalV);const streak=calcStreak(log);
+
+  return(<div style={{background:C.bg,minHeight:"100vh",fontFamily:"'Inter','Segoe UI',sans-serif",color:C.text}}>
+    <div style={{background:C.surface,borderBottom:`1px solid ${C.border}`,padding:"18px 20px"}}>
+      <div style={{maxWidth:980,margin:"0 auto"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:12}}>
+          <div>
+            <div style={{fontSize:10,color:C.muted,letterSpacing:"0.12em",textTransform:"uppercase"}}>Plan de carrera · Giovani · ING Industrial UPIICSA</div>
+            <div style={{fontSize:20,fontWeight:800,marginTop:3}}>Dashboard de Metas 2026–2027</div>
+            <div style={{color:C.muted,fontSize:12,marginTop:2}}>Jue 19:00–21:30 + Sáb 21:00–23:00 · Inicio 6 ago</div>
+          </div>
+          <div style={{display:"flex",gap:18,flexWrap:"wrap"}}>
+            {[{v:`${overall}%`,l:"Avance",c:C.accent},{v:`${doneV}/${totalV}`,l:"Videos",c:C.green},{v:`${streak}🔥`,l:"Racha",c:C.warn}].map(s=>
+              <div key={s.l} style={{textAlign:"center"}}><div style={{color:s.c,fontWeight:800,fontSize:22,lineHeight:1}}>{s.v}</div><div style={{color:C.muted,fontSize:10,marginTop:2}}>{s.l}</div></div>
+            )}
+          </div>
+        </div>
+        <div style={{marginTop:12}}><Bar value={overall} color={C.accent} h={5}/></div>
+        <div style={{display:"flex",gap:4,marginTop:14}}>
+          {[{k:"metas",l:"🎯 Metas"},{k:"historial",l:"📋 Historial"}].map(t=>
+            <button key={t.k} onClick={()=>setTab(t.k)} style={{background:tab===t.k?C.accent:"transparent",color:tab===t.k?"#fff":C.muted,border:`1px solid ${tab===t.k?C.accent:C.border}`,borderRadius:7,padding:"6px 14px",fontSize:12,fontWeight:600,cursor:"pointer"}}>{t.l}</button>
+          )}
+        </div>
+      </div>
+    </div>
+    <div style={{maxWidth:980,margin:"0 auto",padding:"20px 14px"}}>
+      {tab==="metas"&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(430px,1fr))",gap:18}}>
+        {PHASES.map(p=><PhaseCard key={p.id} phase={p} pData={data[p.id]||{checks:{}}} onToggle={toggle}/>)}
+      </div>}
+      {tab==="historial"&&<div style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:12,padding:20}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+          <div style={{color:C.text,fontWeight:700,fontSize:14}}>Videos completados</div>
+          <div style={{display:"flex",gap:8}}>
+            <Pill color={C.accent}>{log.length}</Pill>
+            {log.length>0&&<button onClick={()=>{if(window.confirm("¿Borrar todo el progreso?")){setLog([]);setData(init());localStorage.removeItem("gm_data");localStorage.removeItem("gm_log")}}} style={{background:C.danger+"22",color:C.danger,border:`1px solid ${C.danger}44`,borderRadius:6,padding:"3px 10px",fontSize:11,fontWeight:700,cursor:"pointer"}}>Reset</button>}
+          </div>
+        </div>
+        {log.length===0?<div style={{color:C.muted,textAlign:"center",padding:40,fontSize:13}}>Marca tu primer video ✓</div>
+        :<div style={{display:"flex",flexDirection:"column",gap:6}}>
+          {[...log].reverse().slice(0,50).map((e,i)=>
+            <div key={i} style={{display:"flex",alignItems:"center",gap:12,background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"10px 14px"}}>
+              <span style={{fontSize:15}}>{e.icon}</span>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{color:C.text,fontSize:12,fontWeight:600,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{e.phase}</div>
+                <div style={{color:C.muted,fontSize:11,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{e.video}</div>
+              </div>
+              <div style={{color:C.muted,fontSize:10}}>{e.date}</div>
+            </div>
+          )}
+        </div>}
+      </div>}
+    </div>
+    <div style={{textAlign:"center",padding:"16px 0 28px",color:C.muted,fontSize:10}}>Datos guardados en tu navegador · Fechas se actualizan según tu ritmo real</div>
+  </div>);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
